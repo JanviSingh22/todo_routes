@@ -1,0 +1,119 @@
+/* Overlay for the sidebar */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 999;
+  display: flex;
+  align-items: stretch;
+  animation: fadeIn 0.25s ease;
+}
+
+/* Overlay direction modifiers */
+.sidebar-overlay.left {
+  justify-content: flex-start;
+}
+
+.sidebar-overlay.right {
+  justify-content: flex-end;
+}
+
+/* Sidebar drawer */
+.sidebar-drawer {
+  width: 260px;
+  background-color: #fff;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Left drawer animation */
+.sidebar-drawer.left {
+  animation: slideInFromLeft 0.25s ease forwards;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Right drawer animation */
+.sidebar-drawer.right {
+  animation: slideInFromRight 0.25s ease forwards;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Sidebar icons container */
+.sidebar-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+/* Sidebar icon buttons */
+.sidebar-icon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #333;
+  cursor: pointer;
+  padding: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar-icon:hover {
+  background: #f0f0f0;
+  border-radius: 8px;
+}
+
+.sidebar-icon img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+}
+
+.close-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Animations */
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
